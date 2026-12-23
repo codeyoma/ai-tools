@@ -472,8 +472,8 @@ const SOURCES = [
   ] },
   { stage: '분야별·한국 소스', items: [
     ['80.lv', 'https://80.lv/', '게임 아트·3D 도구와 AI 파이프라인 사례', '매주', '스크립트 가능'],
-    ['GeekNews', 'https://news.hada.io/', '국내 개발자가 공유한 신규 도구·MCP', '매일', '스크립트 가능'],
-    ['디스콰이엇', 'https://disquiet.io/', '국내 메이커의 신규 제품 런칭', '매주', '스크립트 가능'],
+    ['GeekNews', 'https://news.hada.io/', '국내 개발자가 공유한 신규 도구·MCP', '매일', '수동 확인'],
+    ['GeekNews Show GN', 'https://news.hada.io/show', '국내 메이커가 직접 공개한 앱·도구·오픈소스', '매주', '수동 확인'],
     ['요즘IT', 'https://yozm.wishket.com/magazine/', '국내 실무자 도구 사용기', '매주', '스크립트 가능'],
     ['velog 트렌딩', 'https://velog.io/trending', '국내 개발자의 MCP·에이전트 설정 글', '매주', '스크립트 가능'],
   ] },
@@ -488,7 +488,7 @@ function renderSources() {
   $('#main').innerHTML = `<div class="aisle-head"><div><h1>리서치 소스</h1><p>새 도구는 1단계 트렌드 사이트에서 먼저 찾고, 2단계 디렉터리에서 MCP·커넥터 제공 여부를 확인한 뒤, 공식 문서로 검증합니다. 접근 상태는 ${SOURCE_SCAN_DATE} 확인 기준입니다.</p></div><div class="count">${SOURCES.reduce((n, g) => n + g.items.length, 0)}곳</div></div>
     ${SOURCES.map(g => `<section class="shelf"><div class="shelf-head"><div><h2>${g.stage}</h2></div></div>
       <div class="tbl"><table><thead><tr><th>소스</th><th>찾는 것</th><th>확인 주기</th><th>접근</th><th>이번 스캔</th></tr></thead><tbody>
-      ${g.items.map(([n, u, what, when, access]) => `<tr><td><a href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b></a><div class="sub">${esc(u.replace(/^https:\/\/(www\.)?/, ''))}</div></td><td>${esc(what)}</td><td>${esc(when)}</td><td>${access === '브라우저' ? '<span class="pill warn">브라우저</span>' : '<span class="pill official">스크립트</span>'}</td><td class="num">${counts[n] ? counts[n] + '개 추가' : '—'}</td></tr>`).join('')}
+      ${g.items.map(([n, u, what, when, access]) => `<tr><td><a href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b></a><div class="sub">${esc(u.replace(/^https:\/\/(www\.)?/, ''))}</div></td><td>${esc(what)}</td><td>${esc(when)}</td><td>${access === '수동 확인' ? '<span class="pill warn">수동 확인</span>' : access === '브라우저' ? '<span class="pill warn">브라우저</span>' : '<span class="pill official">스크립트</span>'}</td><td class="num">${counts[n] ? counts[n] + '개 추가' : '—'}</td></tr>`).join('')}
       </tbody></table></div></section>`).join('')}
     <section class="shelf"><div class="shelf-head"><div><h2>스캔 기록</h2></div></div>
       <div class="tbl"><table><thead><tr><th>날짜</th><th>소스</th><th>범위</th><th>결과</th></tr></thead><tbody>
